@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && if [ \"$VERCEL_ENV\" = \"production\" ]; then prisma db push --skip-generate; fi && next build",
+    "build": "prisma generate && if [ \"$VERCEL_ENV\" = \"production\" ]; then prisma db push --skip-generate && node scripts/sync-signings.mjs; fi && next build",
     "postinstall": "prisma generate",
     "start": "next start",
     "lint": "next lint",

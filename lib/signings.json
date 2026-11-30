@@ -1,0 +1,19 @@
+[
+  {
+    "id": "home-tuoyo",
+    "name": "Tuoyo",
+    "kit": "Home Kit",
+    "image": "/cards/home/Tuoyo_Home.jpg",
+    "attribute": "Power",
+    "position": "DEF"
+  },
+  {
+    "id": "og-tanel",
+    "name": "Tanel",
+    "kit": "OG Kit",
+    "image": "/cards/og/OG_Tanel.jpg",
+    "backImage": "/cards/og/OG_Back.jpg",
+    "attribute": "Pace",
+    "position": "ST"
+  }
+]
