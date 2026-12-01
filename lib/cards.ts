@@ -1,3 +1,5 @@
+import SIGNINGS from "./signings.json";
+
 export type Rarity = "common" | "rare" | "epic" | "legendary";
 
 export type Attribute = "Pace" | "Power" | "Skill";
@@ -130,6 +132,13 @@ export const CARDS: Card[] = [
   { id: "gold-ramin-bicycle",     name: "Ramin Bicycle",          image: `${CARD_BASE}/gold/Ramin-Bicycle-Gold.jpg`,           rarity: "legendary", attribute: "Skill", description: "Gold Edition", weight: 0.25 },
   { id: "gold-slip-slide",        name: "Slip & Slide",           image: `${CARD_BASE}/gold/Slip-Slide-Gold.jpg`,              rarity: "legendary", attribute: "Skill", description: "Gold Edition", weight: 0.25 },
   { id: "gold-uriel-ballon",      name: "Uriel Ballon d'Or",      image: `${CARD_BASE}/gold/Uriel-Ballon-2-Gold.jpg`,          rarity: "legendary", attribute: "Power", description: "Gold Edition", weight: 0.25 },
+
+  // ── NEW SIGNINGS (common) ────────────────────────────────────────────────
+  // Players who joined after the first seed live in lib/signings.json, so that
+  // scripts/sync-signings.mjs can put them in the database and in fantasy.
+  ...SIGNINGS.map((c): Card => ({
+    ...c, player: c.name, rarity: "common", attribute: c.attribute as Attribute, position: c.position as Position,
+  })),
 ];
 
 export const CARDS_BY_ID = Object.fromEntries(CARDS.map((c) => [c.id, c]));
